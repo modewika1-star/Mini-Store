@@ -1,74 +1,101 @@
 <div align="center">
   <h1>Mini Store</h1>
   <p><strong>A little more joy in the everyday.</strong></p>
-  <p>A responsive Next.js storefront built around the Fake Store API, with a calm editorial layout and a simple product discovery flow.</p>
+  <p>A responsive product-discovery storefront built with Next.js and the Fake Store API.</p>
+  <p>
+    <a href="https://github.com/modewika1-star/Mini-Store">Source code</a>
+    ·
+    <a href="https://fakestoreapi.com/">Fake Store API</a>
+  </p>
 </div>
 
 ---
 
-## Project overview
+## Overview
 
-Mini Store is a student project that brings together shared layouts, static routes, dynamic routes, the Fetch API, `next/link`, and product imagery in one small storefront.
+Mini Store is a small e-commerce-style storefront created as a Next.js learning project. Visitors can explore a product catalogue, open individual product pages, browse categories, and learn about the store through a shared site layout.
 
-The desktop layout follows the recovered Figma measurements available for this task: a 1440px canvas, 64px side gutters, a three-column product grid, and a 560px square detail-image target. I could not retrieve the live Figma screenshot or its layer data because the connected Figma account reached its MCP usage limit, and the public share URL was not readable from this environment. Exact typography, imagery, color, spacing, and pixel-level parity must therefore be confirmed against the Figma file before submission.
-
-### Pages and routes
-
-| Page | Route | Type | Purpose |
-|---|---|---|---|
-| Home | `/` | Static page with server-fetched catalogue data | Store introduction and featured products |
-| Products | `/products` | Static route | Full product grid and category links |
-| About | `/about` | Static route | Store story and supporting illustration |
-| Product details | `/products/[id]` | Dynamic route | Product fetched using `params.id` |
-| Category | `/category/[name]` | Dynamic route | Products filtered by category (bonus) |
+The project focuses on the core concepts in the assignment: App Router pages, static and dynamic routes, reusable components, the Fetch API, and internal navigation with `next/link`.
 
 ## Features
 
-- Shared Navbar and Footer rendered by `app/layout.js`.
-- `Link` from `next/link` for internal navigation.
-- Fetch API calls to `https://fakestoreapi.com` through a configurable environment variable.
-- Product cards and detail view use the required HTML `<img>` element.
-- Product details include image, name, price, description, category, and a back-to-home link.
-- Responsive product grid and detail layout for desktop, tablet, and mobile.
-- Loading skeletons, invalid-product not-found state, and route-specific error states with retry actions.
-- Category browsing as the optional dynamic route.
-- Reduced-motion support, visible keyboard focus, and accessible navigation labels.
-- API and utility tests covering successful responses, missing products, malformed data, server errors, and network failures.
+- **Product discovery:** Browse the complete catalogue and a featured selection on the home page.
+- **Dynamic product details:** Open a dedicated page for each product, including its image, price, description, category, and rating when available.
+- **Category browsing:** Explore products grouped by the categories returned by the API.
+- **Shared layout:** Reusable site header, footer, page sections, breadcrumbs, product cards, and product grid.
+- **Responsive interface:** Layouts adapt to desktop, tablet, and mobile screens.
+- **Loading and error states:** Includes loading placeholders, not-found pages, and retry actions for failed requests.
+- **Accessible interactions:** Semantic navigation, descriptive image text, and visible keyboard-focus styles.
+- **Configurable API URL:** The data source is controlled through an environment variable.
+
+## Pages and routes
+
+| Page | Route | Route type |
+|---|---|---|
+| Home | `/` | Static |
+| Products | `/products` | Static |
+| About | `/about` | Static |
+| Product details | `/products/[id]` | Dynamic |
+| Product category | `/category/[name]` | Dynamic, bonus |
 
 ## Tech stack
 
-- Next.js 16 (App Router)
-- React 19
-- JavaScript (ES Modules)
-- CSS with custom properties and responsive breakpoints
-- Lucide React icons
-- Fake Store API
-- Node.js built-in test runner
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | App Router, routing, and server rendering |
+| React 19 | UI composition |
+| JavaScript (ES Modules) | Application logic |
+| CSS | Responsive styling and design tokens |
+| Lucide React | Interface icons |
+| Fake Store API | Product and category data |
+| Node.js test runner | Unit tests |
 
-## Run locally
+Product images intentionally use the standard HTML `<img>` element to satisfy the assignment requirements.
 
-**Requirements:** Node.js 20.9 or newer and npm.
+## Getting started
 
-### Windows PowerShell (recommended)
+### Requirements
 
-1. Extract the ZIP archive.
-2. Open PowerShell inside the `mini-store` folder.
-3. Run:
+- Node.js **20.9 or newer**
+- npm
+
+### Windows PowerShell
+
+The included setup script checks the Node.js version, creates `.env.local` from the example file when needed, installs dependencies, and starts the development server.
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\setup.ps1
 ```
 
-The setup script creates `.env.local`, installs dependencies, and starts the development server.
+To start the app later, with dependencies already installed:
 
-### Manual setup
+```powershell
+.\run.ps1
+```
+
+### Any platform
+
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Copy `.env.example` to `.env.local`, then start the app:
+Create the local environment file:
+
+```bash
+# macOS / Linux
+cp .env.example .env.local
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Start the development server:
 
 ```bash
 npm run dev
@@ -78,41 +105,33 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment variables
 
+Set the following value in `.env.local`:
+
 ```env
 STORE_API_URL=https://fakestoreapi.com
 ```
 
-The API base URL is kept outside the application code so it can be changed without editing page components.
+The application falls back to the same public API URL when this variable is not set. Do not commit `.env.local` or other files containing secrets.
 
-## Useful commands
+## Available scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start the local development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Start the production server |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Run the production server |
 | `npm run lint` | Run ESLint |
-| `npm test` | Run API and utility unit tests |
+| `npm test` | Run the unit test suite |
 
 ## Project structure
 
 ```text
-mini-store/
+Mini-Store/
 ├── app/
-│   ├── about/page.js
+│   ├── about/
 │   ├── category/[name]/
-│   │   ├── error.js
-│   │   ├── loading.js
-│   │   └── page.js
 │   ├── products/
-│   │   ├── [id]/
-│   │   │   ├── error.js
-│   │   │   ├── loading.js
-│   │   │   ├── not-found.js
-│   │   │   └── page.js
-│   │   ├── error.js
-│   │   ├── loading.js
-│   │   └── page.js
+│   │   └── [id]/
 │   ├── globals.css
 │   ├── layout.js
 │   ├── loading.js
@@ -134,46 +153,46 @@ mini-store/
 ├── tests/
 │   ├── store-api.test.js
 │   └── store-utils.test.js
-├── docs/superpowers/plans/
 ├── .env.example
 ├── eslint.config.mjs
 ├── next.config.mjs
 ├── package.json
+├── run.ps1
 ├── setup.ps1
 └── README.md
 ```
 
-## Verification report
+## Data source
 
-See [`docs/verification-report.md`](docs/verification-report.md) for the assignment coverage, checks that passed, and the remaining local/Figma verification steps.
+The application uses the [Fake Store API](https://fakestoreapi.com/) for catalogue information:
 
-## API reference
+| Resource | Endpoint |
+|---|---|
+| All products | `GET /products` |
+| One product | `GET /products/{id}` |
+| Categories | `GET /products/categories` |
+| Products by category | `GET /products/category/{category}` |
 
-- All products: `GET /products`
-- Single product: `GET /products/{id}`
-- All categories: `GET /products/categories`
-- Products by category: `GET /products/category/{category}`
+API requests are cached and revalidated by Next.js every five minutes.
 
-API responses are cached for five minutes by Next.js. The Home and Products pages fetch the catalogue; the product details route fetches one product using the route parameter.
+## Quality checks
 
-## Assignment checklist
+Run the checks locally before publishing:
 
-- [x] Shared Navbar and Footer in the root layout
-- [x] Static Home and About routes
-- [x] Dynamic product detail route using `params.id`
-- [x] HTML `<img>` on cards and the details page
-- [x] Internal navigation with `next/link`
-- [x] Fetch API for product listing and individual products
-- [x] Responsive layout
-- [x] Loading UI
-- [x] Invalid product handling
-- [x] Route-level API error boundaries with retry actions
-- [x] Category dynamic route (bonus)
-- [x] 12 automated API and utility tests
-- [ ] Production build after installing dependencies
-- [ ] Pixel-level visual comparison against the live Figma frame
-- [ ] Capture screenshots of Home and Product Details for submission
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+The unit tests cover API request handling, invalid product identifiers, missing products, unexpected API responses, network errors, price formatting, category slugs, and product ratings.
+
+## Deployment
+
+The project is configured for deployment on [Vercel](https://vercel.com/). Import this GitHub repository, keep the project root at `/`, use the detected Next.js framework settings, and add `STORE_API_URL` with the value shown above when configuring environment variables.
 
 ---
 
-<p align="center">Built as a learning project. Product data is provided by Fake Store API.</p>
+<div align="center">
+  <p>Created by <a href="https://7ijazi.vercel.app/">7ijazi</a></p>
+</div>

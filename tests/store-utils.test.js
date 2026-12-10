@@ -31,3 +31,9 @@ test('getProductRating clamps ratings to the valid range', () => {
   assert.equal(getProductRating({ rating: { rate: -1 } }), 0);
   assert.equal(getProductRating({}), null);
 });
+
+test('getProductRating treats missing, empty, and invalid values as unavailable', () => {
+  for (const rate of [null, undefined, '', '   ', 'not-a-rating', Number.NaN]) {
+    assert.equal(getProductRating({ rating: { rate } }), null);
+  }
+});
