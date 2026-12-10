@@ -1,0 +1,24 @@
+<svg width="760" height="720" viewBox="0 0 760 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="760" height="720" rx="4" fill="#E7E5D9"/>
+  <circle cx="590" cy="124" r="82" fill="#C9C6B6"/>
+  <path d="M0 520C135 463 229 469 350 513C476 558 606 574 760 511V720H0V520Z" fill="#D5D3C7"/>
+  <rect x="111" y="231" width="220" height="250" rx="3" fill="#F7F5EC"/>
+  <rect x="129" y="251" width="184" height="208" rx="2" fill="#E4D8C6"/>
+  <path d="M176 384C199 340 235 340 263 384V432H176V384Z" fill="#A66A4B"/>
+  <path d="M185 384C190 355 201 339 219 329C237 338 250 357 255 384H185Z" fill="#C68C68"/>
+  <rect x="378" y="318" width="190" height="174" rx="5" fill="#B6B6A5"/>
+  <rect x="399" y="339" width="148" height="132" rx="3" fill="#E9E5D8"/>
+  <path d="M427 423C446 396 469 381 499 379C514 401 523 428 518 450H427V423Z" fill="#6D7867"/>
+  <rect x="467" y="209" width="84" height="108" rx="18" fill="#C58D70"/>
+  <rect x="480" y="195" width="58" height="28" rx="8" fill="#7E5946"/>
+  <path d="M483 256C494 242 521 242 535 256V295H483V256Z" fill="#E3B49A"/>
+  <rect x="206" y="504" width="360" height="24" rx="3" fill="#8A8A78"/>
+  <rect x="244" y="528" width="17" height="110" fill="#777765"/>
+  <rect x="510" y="528" width="17" height="110" fill="#777765"/>
+  <path d="M293 229C293 195 313 172 341 172C369 172 389 195 389 229V245H293V229Z" fill="#B5A38A"/>
+  <path d="M310 176C318 144 345 130 371 149C385 159 390 176 389 191C370 177 338 172 310 176Z" fill="#6F7866"/>
+  <path d="M345 171C340 140 354 112 383 104C390 132 378 160 345 171Z" fill="#8C987D"/>
+  <path d="M328 180C301 160 294 132 307 110C333 127 344 154 328 180Z" fill="#8C987D"/>
+  <path d="M78 638H682" stroke="#AAA99B" stroke-width="2"/>
+  <text x="78" y="680" fill="#646657" font-family="Arial, sans-serif" font-size="14" letter-spacing="4">THE ART OF EVERYDAY LIVING</text>
+</svg>
