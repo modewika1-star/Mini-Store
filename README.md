@@ -3,6 +3,8 @@
   <p><strong>A little more joy in the everyday.</strong></p>
   <p>A responsive product-discovery storefront built with Next.js and the Fake Store API.</p>
   <p>
+    <a href="https://mini-store-2-mjs.vercel.app/">Live demo</a>
+    ·
     <a href="https://github.com/modewika1-star/Mini-Store">Source code</a>
     ·
     <a href="https://fakestoreapi.com/">Fake Store API</a>
