@@ -44,7 +44,7 @@ export default function AddToCartButton({ product }) {
         {added ? 'Added to cart' : 'Add to cart'}
       </button>
       <span className="visually-hidden" aria-live="polite">
-        {added ? \`\${product.title} added to your cart.\` : ''}
+        {added ? product.title + ' added to your cart.' : ''}
       </span>
     </>
   );

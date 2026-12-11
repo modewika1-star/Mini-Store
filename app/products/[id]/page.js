@@ -50,7 +50,7 @@ export default async function ProductDetailsPage({ params }) {
             <div>
               <dt>Category</dt>
               <dd>
-                <Link href={\`/category/\${slugifyCategory(product.category)}\`}>
+                <Link href={'/category/' + slugifyCategory(product.category)}>
                   {product.category}
                 </Link>
               </dd>

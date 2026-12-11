@@ -2,14 +2,14 @@ import Link from 'next/link';
 import { formatPrice } from '@/lib/store-utils';
 
 export default function ProductCard({ product, index = 0 }) {
-  const productHref = \`/products/\${product.id}\`;
+  const productHref = '/products/' + product.id;
 
   return (
     <article className="product-card" style={{ '--card-index': index }}>
       <Link
         className="product-card__image-link"
         href={productHref}
-        aria-label={\`View \${product.title}\`}
+        aria-label={'View ' + product.title}
       >
         <div className="product-card__image-wrap">
           <img
