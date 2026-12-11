@@ -378,7 +378,7 @@ img {
 
 /* Product details */
 .detail-page {
-  min-height: calc(100vh - 159px);
+  min-height: 0;
   padding-top: 25px;
   padding-bottom: 64px;
 }
@@ -445,7 +445,7 @@ img {
   max-width: 600px;
   margin: 0 0 16px;
   color: var(--ink);
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 750;
   letter-spacing: -1.1px;
   line-height: 1.2;
@@ -455,7 +455,7 @@ img {
 .product-detail__price {
   margin: 0 0 23px;
   color: var(--ink);
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 750;
   letter-spacing: -.6px;
   line-height: 1.2;
@@ -465,7 +465,7 @@ img {
   max-width: 510px;
   margin: 0;
   color: #45443f;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.62;
 }
 
@@ -1043,7 +1043,7 @@ img {
   }
 
   .detail-page {
-    min-height: calc(100vh - 156px);
+    min-height: 0;
     padding-top: 20px;
     padding-bottom: 42px;
   }
