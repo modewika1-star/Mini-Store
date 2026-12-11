@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { formatPrice } from '@/lib/store-utils';
+import ProductImage from '@/components/ProductImage';
+import { getProductImageFallback } from '@/lib/fallback-products';
 
 export default function ProductCard({ product, index = 0 }) {
   const productHref = '/products/' + product.id;
@@ -12,9 +14,10 @@ export default function ProductCard({ product, index = 0 }) {
         aria-label={'View ' + product.title}
       >
         <div className="product-card__image-wrap">
-          <img
+          <ProductImage
             className="product-card__image"
             src={product.image}
+            fallbackSrc={getProductImageFallback(product.id)}
             alt={product.title}
             loading={index < 3 ? 'eager' : 'lazy'}
           />

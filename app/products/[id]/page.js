@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import AddToCartButton from '@/components/AddToCartButton';
+import ProductImage from '@/components/ProductImage';
+import { getProductImageFallback } from '@/lib/fallback-products';
 import { getProduct } from '@/lib/store-api';
 import { formatPrice, slugifyCategory } from '@/lib/store-utils';
 import { notFound } from 'next/navigation';
@@ -27,7 +29,13 @@ export default async function ProductDetailsPage({ params }) {
       <section className="product-detail__layout" aria-label="Product details">
         <div className="product-detail__visual">
           <div className="product-detail__image-frame">
-            <img src={product.image} alt={product.title} />
+            <ProductImage
+              className="product-detail__image"
+              src={product.image}
+              fallbackSrc={getProductImageFallback(product.id)}
+              alt={product.title}
+              loading="eager"
+            />
           </div>
         </div>
 

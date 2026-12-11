@@ -5,6 +5,7 @@ import {
   getFallbackCategories,
   getFallbackProduct,
   getFallbackProductsByCategory,
+  getProductImageFallback,
 } from '../lib/fallback-products.js';
 
 test('the bundled catalog contains all 20 Fake Store products', () => {
@@ -22,7 +23,8 @@ test('every fallback product has the fields required by the store UI', () => {
     assert.ok(Number.isFinite(product.price));
     assert.equal(typeof product.description, 'string');
     assert.equal(typeof product.category, 'string');
-    assert.match(product.image, /^https:\/\/fakestoreapi\.com\/img\//);
+    assert.equal(product.image, getProductImageFallback(product.id));
+    assert.match(product.image, /^\/products\/product-\d{2}\.jpg$/);
   }
 });
 
@@ -42,4 +44,16 @@ test('category helpers return the expected four categories and matching products
   assert.ok(getFallbackProductsByCategory('electronics').every(
     (product) => product.category === 'electronics',
   ));
+});
+
+test('every product maps to a locally hosted image and invalid IDs have no image', () => {
+  for (let id = 1; id <= 20; id += 1) {
+    assert.equal(
+      getProductImageFallback(id),
+      "/products/product-" + String(id).padStart(2, "0") + ".jpg",
+    );
+  }
+  assert.equal(getProductImageFallback(0), null);
+  assert.equal(getProductImageFallback(21), null);
+  assert.equal(getProductImageFallback("not-a-number"), null);
 });
