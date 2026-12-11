@@ -12,7 +12,14 @@ export default function SiteFooter() {
         >
           Created by 7ijazi
         </Link>
-        <p className="footer-copy">© 2026 Mini Store — built with Next.js</p>
+        <div className="footer-center">
+          <p className="footer-copy">© 2026 Mini Store — built with Next.js</p>
+          <nav className="footer-nav" aria-label="Footer navigation">
+            <Link href="/">Home</Link>
+            <Link href="/products">Products</Link>
+            <Link href="/about">About</Link>
+          </nav>
+        </div>
         <span className="footer-made">Made in 2026</span>
       </div>
     </footer>
