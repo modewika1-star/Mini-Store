@@ -1,14 +1,20 @@
-export default function HomeLoading() {
+export default function Loading() {
   return (
-    <main>
-      <section className="hero page-shell">
-        <div className="hero__copy skeleton-block">
-          <span className="skeleton-line skeleton-line--short" />
-          <span className="skeleton-line skeleton-line--title" />
-          <span className="skeleton-line skeleton-line--medium" />
-        </div>
-        <div className="hero__art"><div className="product-detail__image-frame product-detail__image-frame--skeleton" /></div>
-      </section>
+    <main className="catalog-page page-shell" aria-label="Loading products">
+      <header className="catalog-heading">
+        <span className="skeleton-line skeleton-line--title" />
+        <span className="skeleton-line skeleton-line--subtitle" />
+      </header>
+      <div className="product-grid product-grid--skeleton">
+        {Array.from({ length: 6 }, (_, index) => (
+          <div className="product-skeleton" key={index}>
+            <span className="product-skeleton__image" />
+            <span className="skeleton-line skeleton-line--category" />
+            <span className="skeleton-line skeleton-line--product-title" />
+            <span className="skeleton-line skeleton-line--price" />
+          </div>
+        ))}
+      </div>
     </main>
   );
 }

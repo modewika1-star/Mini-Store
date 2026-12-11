@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, Star } from 'lucide-react';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import { ArrowLeft } from 'lucide-react';
+import AddToCartButton from '@/components/AddToCartButton';
 import { getProduct } from '@/lib/store-api';
-import { formatPrice, getProductRating, slugifyCategory } from '@/lib/store-utils';
+import { formatPrice, slugifyCategory } from '@/lib/store-utils';
 import { notFound } from 'next/navigation';
 
 export async function generateMetadata({ params }) {
@@ -17,53 +17,47 @@ export default async function ProductDetailsPage({ params }) {
 
   if (!product) notFound();
 
-  const rating = getProductRating(product);
-
   return (
-    <main className="product-detail page-shell">
-      <Breadcrumbs items={[
-        { label: 'Shop', href: '/products' },
-        { label: product.title },
-      ]} />
+    <main className="detail-page page-shell">
+      <Link className="back-link" href="/products">
+        <ArrowLeft size={16} aria-hidden="true" />
+        Back to products
+      </Link>
 
-      <div className="product-detail__layout">
+      <section className="product-detail__layout" aria-label="Product details">
         <div className="product-detail__visual">
-          <span className="product-detail__visual-label">A CLOSER LOOK</span>
           <div className="product-detail__image-frame">
             <img src={product.image} alt={product.title} />
           </div>
-          <span className="product-detail__visual-index">MINI STORE / OBJECT NO. {String(product.id).padStart(2, '0')}</span>
         </div>
 
         <div className="product-detail__info">
-          <p className="eyebrow">{product.category}</p>
+          <p className="product-detail__category">{product.category}</p>
           <h1>{product.title}</h1>
           <p className="product-detail__price">{formatPrice(product.price)}</p>
-          <div className="product-detail__rule" />
-          <h2>Meet your new favourite.</h2>
           <p className="product-detail__description">{product.description}</p>
 
-          <div className="product-detail__facts">
-            <div>
-              <span>Category</span>
-              <Link href={`/category/${slugifyCategory(product.category)}`}>{product.category} <ArrowUpRight size={13} aria-hidden="true" /></Link>
-            </div>
-            <div>
-              <span>Store reference</span>
-              <strong>MS-{String(product.id).padStart(4, '0')}</strong>
-            </div>
-            {rating !== null ? (
-              <div>
-                <span>Customer rating</span>
-                <strong className="rating-value"><Star size={14} fill="currentColor" /> {rating.toFixed(1)} / 5</strong>
-              </div>
-            ) : null}
+          <div className="product-detail__actions">
+            <AddToCartButton product={product} />
+            <span className="in-stock"><span aria-hidden="true" /> In stock</span>
           </div>
 
-          <Link className="button button--dark product-detail__back" href="/products"><ArrowLeft size={16} aria-hidden="true" /> Back to all products</Link>
-          <Link className="product-detail__home-link" href="/">Back to home</Link>
+          <dl className="product-detail__facts">
+            <div>
+              <dt>SKU</dt>
+              <dd>MS-{String(product.id).padStart(4, '0')}</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>
+                <Link href={\`/category/\${slugifyCategory(product.category)}\`}>
+                  {product.category}
+                </Link>
+              </dd>
+            </div>
+          </dl>
         </div>
-      </div>
+      </section>
     </main>
   );
 }
