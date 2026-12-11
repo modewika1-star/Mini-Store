@@ -4,12 +4,16 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner page-shell">
+        <Link
+          className="footer-credit"
+          href="https://7ijazi.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Created by 7ijazi
+        </Link>
         <p className="footer-copy">© 2026 Mini Store — built with Next.js</p>
-        <nav className="footer-nav" aria-label="Footer navigation">
-          <Link href="/">Home</Link>
-          <Link href="/products">Products</Link>
-          <Link href="/about">About</Link>
-        </nav>
+        <span className="footer-made">Made in 2026</span>
       </div>
     </footer>
   );
